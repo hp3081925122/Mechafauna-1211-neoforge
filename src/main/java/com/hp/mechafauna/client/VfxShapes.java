@@ -199,6 +199,11 @@ public final class VfxShapes {
 
     public static void vertex(VertexConsumer vertices, Matrix4f matrix, Vec3 point,
                               float red, float green, float blue, float alpha) {
-        vertices.addVertex(matrix, (float)point.x, (float)point.y, (float)point.z).setColor(red, green, blue, alpha);
+        vertices.addVertex(matrix, (float)point.x, (float)point.y, (float)point.z)
+            .setColor(red, green, blue, alpha)
+            .setUv(0.0F, 0.0F)
+            .setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
+            .setLight(net.minecraft.client.renderer.LightTexture.FULL_BRIGHT)
+            .setNormal(0.0F, 1.0F, 0.0F);
     }
 }

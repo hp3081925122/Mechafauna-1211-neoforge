@@ -14,20 +14,26 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 public final class PrismSentinelRenderer extends GeoEntityRenderer<PrismSentinel> {
     static final RenderType LASER = RenderType.create("mechafauna_prism_beam",
-        DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 4096, false, false,
+        DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 4096, false, true,
         RenderType.CompositeState.builder()
-            .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
+            .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+            .setTextureState(new RenderStateShard.TextureStateShard(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/misc/white.png"), false, false))
             .setTransparencyState(RenderStateShard.ADDITIVE_TRANSPARENCY)
             .setCullState(RenderStateShard.NO_CULL)
+            .setLightmapState(RenderStateShard.LIGHTMAP)
+            .setOverlayState(RenderStateShard.OVERLAY)
             .setWriteMaskState(RenderStateShard.COLOR_WRITE)
             .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
+            .setOutputState(RenderStateShard.ITEM_ENTITY_TARGET)
             .createCompositeState(false));
 
     public PrismSentinelRenderer(EntityRendererProvider.Context context) {
         super(context, new MechModel<>("prism_sentinel"));
+        this.addRenderLayer(new AutoGlowingGeoLayer<>(this));
     }
 
     @Override
@@ -185,6 +191,11 @@ public final class PrismSentinelRenderer extends GeoEntityRenderer<PrismSentinel
 
     static void vertex(VertexConsumer vertices, Matrix4f matrix, Vec3 point,
                                float red, float green, float blue, float alpha) {
-        vertices.addVertex(matrix, (float)point.x, (float)point.y, (float)point.z).setColor(red, green, blue, alpha);
+        vertices.addVertex(matrix, (float)point.x, (float)point.y, (float)point.z)
+            .setColor(red, green, blue, alpha)
+            .setUv(0.0F, 0.0F)
+            .setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
+            .setLight(net.minecraft.client.renderer.LightTexture.FULL_BRIGHT)
+            .setNormal(0.0F, 1.0F, 0.0F);
     }
 }

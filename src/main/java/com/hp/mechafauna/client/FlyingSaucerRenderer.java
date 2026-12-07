@@ -13,6 +13,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 import static com.hp.mechafauna.client.VfxShapes.cylinder;
 import static com.hp.mechafauna.client.VfxShapes.dashedRing;
@@ -25,18 +26,23 @@ import static com.hp.mechafauna.client.VfxShapes.wall;
 public final class FlyingSaucerRenderer extends GeoEntityRenderer<FlyingSaucerBoss> {
     // 按透明度叠加发光，保证淡入淡出生效
     static final RenderType GLOW = RenderType.create("mechafauna_saucer_laser",
-        DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 8192, false, false,
+        DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 8192, false, true,
         RenderType.CompositeState.builder()
-            .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
+            .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+            .setTextureState(new RenderStateShard.TextureStateShard(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/misc/white.png"), false, false))
             .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
             .setCullState(RenderStateShard.NO_CULL)
+            .setLightmapState(RenderStateShard.LIGHTMAP)
+            .setOverlayState(RenderStateShard.OVERLAY)
             .setWriteMaskState(RenderStateShard.COLOR_WRITE)
             .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
+            .setOutputState(RenderStateShard.ITEM_ENTITY_TARGET)
             .createCompositeState(false));
     private static final Vec3 DOWN = new Vec3(0.0, -1.0, 0.0);
 
     public FlyingSaucerRenderer(EntityRendererProvider.Context context) {
         super(context, new MechModel<>("flying_saucer_boss"));
+        this.addRenderLayer(new AutoGlowingGeoLayer<>(this));
     }
 
     @Override
