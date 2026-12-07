@@ -26,14 +26,13 @@ import static com.hp.mechafauna.client.VfxShapes.wall;
 public final class FlyingSaucerRenderer extends GeoEntityRenderer<FlyingSaucerBoss> {
     // 按透明度叠加发光，保证淡入淡出生效
     static final RenderType GLOW = RenderType.create("mechafauna_saucer_laser",
-        DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 8192, false, true,
+        DefaultVertexFormat.PARTICLE, VertexFormat.Mode.QUADS, 8192, false, true,
         RenderType.CompositeState.builder()
-            .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+            .setShaderState(new RenderStateShard.ShaderStateShard(net.minecraft.client.renderer.GameRenderer::getParticleShader))
             .setTextureState(new RenderStateShard.TextureStateShard(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/misc/white.png"), false, false))
             .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
             .setCullState(RenderStateShard.NO_CULL)
             .setLightmapState(RenderStateShard.LIGHTMAP)
-            .setOverlayState(RenderStateShard.OVERLAY)
             .setWriteMaskState(RenderStateShard.COLOR_WRITE)
             .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
             .setOutputState(RenderStateShard.ITEM_ENTITY_TARGET)
