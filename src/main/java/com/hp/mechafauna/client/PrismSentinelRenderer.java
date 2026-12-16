@@ -5,9 +5,11 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.phys.AABB;
@@ -17,13 +19,16 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public final class PrismSentinelRenderer extends GeoEntityRenderer<PrismSentinel> {
     static final RenderType LASER = RenderType.create("mechafauna_prism_beam",
-        DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 4096, false, false,
+        DefaultVertexFormat.PARTICLE, VertexFormat.Mode.QUADS, 4096, false, true,
         RenderType.CompositeState.builder()
-            .setShaderState(MechRenderStateAccess.POSITION_COLOR_SHADER)
+            .setShaderState(MechRenderStateAccess.EMISSIVE_SHADER)
+            .setTextureState(new RenderStateShard.TextureStateShard(MechRenderStateAccess.WHITE, false, false))
             .setTransparencyState(MechRenderStateAccess.ADDITIVE_TRANSPARENCY)
             .setCullState(MechRenderStateAccess.NO_CULL)
+            .setLightmapState(MechRenderStateAccess.LIGHTMAP)
             .setWriteMaskState(MechRenderStateAccess.COLOR_WRITE)
             .setDepthTestState(MechRenderStateAccess.LEQUAL_DEPTH_TEST)
+            .setOutputState(MechRenderStateAccess.ITEM_ENTITY_TARGET)
             .createCompositeState(false));
 
     public PrismSentinelRenderer(EntityRendererProvider.Context context) {
@@ -185,7 +190,10 @@ public final class PrismSentinelRenderer extends GeoEntityRenderer<PrismSentinel
 
     static void vertex(VertexConsumer vertices, Matrix4f matrix, Vec3 point,
                                float red, float green, float blue, float alpha) {
-        vertices.vertex(matrix, (float)point.x, (float)point.y, (float)point.z).color(red, green, blue, alpha);
-        vertices.endVertex();
+        vertices.vertex(matrix, (float)point.x, (float)point.y, (float)point.z)
+            .uv(0.0F, 0.0F)
+            .color(red, green, blue, alpha)
+            .uv2(LightTexture.FULL_BRIGHT)
+            .endVertex();
     }
 }

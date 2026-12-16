@@ -3,9 +3,9 @@
   "minVersion": "0.8",
   "package": "com.hp.mechafauna.mixin.client",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "mechafauna.refmap.json",
   "client": [
-    "PlayerDronePoseMixin",
-    "SaucerBossMusicMixin"
+    "PlayerDronePoseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

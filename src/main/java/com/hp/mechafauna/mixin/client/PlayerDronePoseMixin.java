@@ -17,7 +17,8 @@ public abstract class PlayerDronePoseMixin {
     private static final Logger mechafauna$logger = LogUtils.getLogger();
     private static final Set<Integer> mechafauna$loggedDroneRiders = ConcurrentHashMap.newKeySet();
 
-    @Inject(method = "setupAnim", at = @At("TAIL"), remap = false)
+    // 必须保留默认重映射（不可设 remap = false），确保正式环境 refmap 将 setupAnim 映射到 SRG m_6973_。
+    @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
     private void mechafauna$setDroneGripPose(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo callbackInfo) {
         if (!(entity.getVehicle() instanceof MechanicalDrone drone) || !drone.isOwnedBy(entity)) {
             mechafauna$loggedDroneRiders.remove(entity.getId());

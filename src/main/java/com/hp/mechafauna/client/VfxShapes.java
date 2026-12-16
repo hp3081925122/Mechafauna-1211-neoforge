@@ -1,6 +1,8 @@
 package com.hp.mechafauna.client;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
@@ -199,7 +201,10 @@ public final class VfxShapes {
 
     public static void vertex(VertexConsumer vertices, Matrix4f matrix, Vec3 point,
                               float red, float green, float blue, float alpha) {
-        vertices.vertex(matrix, (float)point.x, (float)point.y, (float)point.z).color(red, green, blue, alpha);
-        vertices.endVertex();
+        vertices.vertex(matrix, (float)point.x, (float)point.y, (float)point.z)
+            .uv(0.0F, 0.0F)
+            .color(red, green, blue, alpha)
+            .uv2(LightTexture.FULL_BRIGHT)
+            .endVertex();
     }
 }

@@ -25,13 +25,16 @@ import static com.hp.mechafauna.client.VfxShapes.wall;
 public final class FlyingSaucerRenderer extends GeoEntityRenderer<FlyingSaucerBoss> {
     // 按透明度叠加发光，保证淡入淡出生效
     static final RenderType GLOW = RenderType.create("mechafauna_saucer_laser",
-        DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 8192, false, false,
+        DefaultVertexFormat.PARTICLE, VertexFormat.Mode.QUADS, 8192, false, true,
         RenderType.CompositeState.builder()
-            .setShaderState(MechRenderStateAccess.POSITION_COLOR_SHADER)
+            .setShaderState(MechRenderStateAccess.EMISSIVE_SHADER)
+            .setTextureState(new RenderStateShard.TextureStateShard(MechRenderStateAccess.WHITE, false, false))
             .setTransparencyState(MechRenderStateAccess.LIGHTNING_TRANSPARENCY)
             .setCullState(MechRenderStateAccess.NO_CULL)
+            .setLightmapState(MechRenderStateAccess.LIGHTMAP)
             .setWriteMaskState(MechRenderStateAccess.COLOR_WRITE)
             .setDepthTestState(MechRenderStateAccess.LEQUAL_DEPTH_TEST)
+            .setOutputState(MechRenderStateAccess.ITEM_ENTITY_TARGET)
             .createCompositeState(false));
     private static final Vec3 DOWN = new Vec3(0.0, -1.0, 0.0);
 

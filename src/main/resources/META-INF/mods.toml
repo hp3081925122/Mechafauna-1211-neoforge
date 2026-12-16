@@ -2,6 +2,13 @@ modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
 
+[[dependencies.${mod_id}]]
+modId="hpslib"
+mandatory=true
+versionRange="${hpslib_version_range}"
+ordering="AFTER"
+side="BOTH"
+
 [[mixins]]
 config="mechafauna.mixins.json"
 

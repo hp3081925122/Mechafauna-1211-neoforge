@@ -80,6 +80,7 @@ repositories {
 }
 
 dependencies {
+    implementation "org.hp.hpslib:hpslib:${project.hpslib_version}"
     minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${project.minecraft_version}:${project.geckolib_version}")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
@@ -87,6 +88,7 @@ dependencies {
 
 tasks.named('processResources', ProcessResources).configure {
     def replaceProperties = [
+            hpslib_version_range: project.hpslib_version_range,
             minecraft_version: project.minecraft_version,
             minecraft_version_range: project.minecraft_version_range,
             forge_version: project.forge_version,

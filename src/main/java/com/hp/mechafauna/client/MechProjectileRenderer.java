@@ -53,13 +53,13 @@ public final class MechProjectileRenderer extends GeoEntityRenderer<MechProjecti
     }
 
     private static void renderLaserLayer(VertexConsumer vertices, Matrix4f matrix, float halfWidth, float halfLength, float red, float green, float blue, float alpha) {
-        vertices.vertex(matrix, -halfWidth, 0.0F, -halfLength).color(red, green, blue, alpha).endVertex();
-        vertices.vertex(matrix, halfWidth, 0.0F, -halfLength).color(red, green, blue, alpha).endVertex();
-        vertices.vertex(matrix, halfWidth, 0.0F, halfLength).color(red, green, blue, alpha).endVertex();
-        vertices.vertex(matrix, -halfWidth, 0.0F, halfLength).color(red, green, blue, alpha).endVertex();
-        vertices.vertex(matrix, 0.0F, -halfWidth, -halfLength).color(red, green, blue, alpha).endVertex();
-        vertices.vertex(matrix, 0.0F, halfWidth, -halfLength).color(red, green, blue, alpha).endVertex();
-        vertices.vertex(matrix, 0.0F, halfWidth, halfLength).color(red, green, blue, alpha).endVertex();
-        vertices.vertex(matrix, 0.0F, -halfWidth, halfLength).color(red, green, blue, alpha).endVertex();
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(-halfWidth, 0.0F, -halfLength), red, green, blue, alpha);
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(halfWidth, 0.0F, -halfLength), red, green, blue, alpha);
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(halfWidth, 0.0F, halfLength), red, green, blue, alpha);
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(-halfWidth, 0.0F, halfLength), red, green, blue, alpha);
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(0.0F, -halfWidth, -halfLength), red, green, blue, alpha);
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(0.0F, halfWidth, -halfLength), red, green, blue, alpha);
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(0.0F, halfWidth, halfLength), red, green, blue, alpha);
+        VfxShapes.vertex(vertices, matrix, new net.minecraft.world.phys.Vec3(0.0F, -halfWidth, halfLength), red, green, blue, alpha);
     }
 }
