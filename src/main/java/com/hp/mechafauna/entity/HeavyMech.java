@@ -468,9 +468,10 @@ public final class HeavyMech extends MechanicalMob {
         Vec3 direction = Vec3.directionFromRotation(0.0F, this.getChargeYaw()).multiply(1.0, 0.0, 1.0).normalize();
         this.move(MoverType.SELF, direction.scale(CHARGE_SPEED));
         float damage = this.skillDamage(MechafaunaConfig.HEAVY_MECH_ROCKET_CHARGE_MULTIPLIER);
+        DamageSource source = this.damageSources().mobAttack(this);
         for (LivingEntity victim : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.8, 0.2, 0.8), this::canSkillHit)) {
-            if (this.skillHits.add(victim.getId()) && victim.hurtOrSimulate(this.damageSources().mobAttack(this), damage)) {
-                victim.knockback(1.1, -direction.x, -direction.z);
+            if (this.skillHits.add(victim.getId()) && victim.hurtOrSimulate(source, damage)) {
+                victim.knockback(1.1, -direction.x, -direction.z, source, damage);
                 LOGGER.debug("Heavy mech rocket charge hit entity={} victim={} damage={}", this.getId(), victim.getId(), damage);
             }
         }
@@ -484,11 +485,12 @@ public final class HeavyMech extends MechanicalMob {
 
     private void chargeImpact(float damage) {
         double radius = 3.2;
+        DamageSource source = this.damageSources().mobAttack(this);
         for (LivingEntity victim : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius, 1.0, radius), this::canSkillHit)) {
             double dx = victim.getX() - this.getX();
             double dz = victim.getZ() - this.getZ();
-            if (dx * dx + dz * dz <= radius * radius && victim.hurtOrSimulate(this.damageSources().mobAttack(this), damage)) {
-                victim.knockback(0.7, -dx, -dz);
+            if (dx * dx + dz * dz <= radius * radius && victim.hurtOrSimulate(source, damage)) {
+                victim.knockback(0.7, -dx, -dz, source, damage);
             }
         }
         this.level().playSound(null, this.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.4F, 0.5F);
@@ -529,8 +531,9 @@ public final class HeavyMech extends MechanicalMob {
             if (distance < inner || distance > outer || !this.skillHits.add(victim.getId())) {
                 continue;
             }
-            if (victim.hurtOrSimulate(this.damageSources().mobAttack(this), damage)) {
-                victim.knockback(0.9, -dx, -dz);
+            DamageSource source = this.damageSources().mobAttack(this);
+            if (victim.hurtOrSimulate(source, damage)) {
+                victim.knockback(0.9, -dx, -dz, source, damage);
                 victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                 LOGGER.debug("Heavy mech overload wave hit entity={} victim={} damage={} distance={}", this.getId(), victim.getId(), damage, distance);
             }

@@ -175,7 +175,7 @@ public final class FlyingSaucerBoss extends AnimatedHostileMob {
         for (FlyingSaucerWeapon weapon : FlyingSaucerWeapon.values()) {
             this.parts[WEAPON_PART_OFFSET + weapon.ordinal()] = new SaucerDamagePart(this, weapon.ordinal(), 2.4F, 2.0F);
         }
-        this.setId(ENTITY_COUNTER.getAndAdd(this.parts.length + 1) + 1);
+        // 26.2 起实体与各 PartEntity 在构造阶段已按顺序从 Level.getNextEntityId() 分配连续 ID，客户端通过 setId 同步
         this.updatePartPositions();
         if (!level.isClientSide()) {
             this.entityData.set(DATA_BOSS_BAR_ID, this.bossEvent.getId().toString());
@@ -680,8 +680,10 @@ public final class FlyingSaucerBoss extends AnimatedHostileMob {
                     || !this.waveHits.add(key)) {
                     continue;
                 }
-                if (victim.hurtOrSimulate(this.damageSources().mobAttack(this), this.withPercentDamage(victim, WAVE_DAMAGE))) {
-                    victim.knockback(1.1, -dx, -dz);
+                DamageSource source = this.damageSources().mobAttack(this);
+                float waveDamage = this.withPercentDamage(victim, WAVE_DAMAGE);
+                if (victim.hurtOrSimulate(source, waveDamage)) {
+                    victim.knockback(1.1, -dx, -dz, source, waveDamage);
                     victim.hurtMarked = true;
                 }
             }
@@ -1136,8 +1138,10 @@ public final class FlyingSaucerBoss extends AnimatedHostileMob {
                 }
                 double dx = victim.getX() - center.x;
                 double dz = victim.getZ() - center.z;
-                if (victim.hurtOrSimulate(this.damageSources().mobAttack(this), this.withPercentDamage(victim, damage * (float)(1.0 - 0.4 * distance / GRAVITY_COLLAPSE_RADIUS)))) {
-                    victim.knockback(1.5, -dx, -dz);
+                DamageSource source = this.damageSources().mobAttack(this);
+                float collapseDamage = this.withPercentDamage(victim, damage * (float)(1.0 - 0.4 * distance / GRAVITY_COLLAPSE_RADIUS));
+                if (victim.hurtOrSimulate(source, collapseDamage)) {
+                    victim.knockback(1.5, -dx, -dz, source, collapseDamage);
                     victim.hurtMarked = true;
                     hits++;
                 }

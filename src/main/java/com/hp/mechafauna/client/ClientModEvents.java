@@ -13,8 +13,7 @@ public final class ClientModEvents {
 
     @SubscribeEvent
     public static void registerRenderPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(VfxRenderTypes.PIPELINE);
-        com.mojang.logging.LogUtils.getLogger().debug("Mech VFX pipeline registered cull=false depthWrite=false target=main");
+        VfxRenderTypes.register(event);
     }
 
     @SubscribeEvent

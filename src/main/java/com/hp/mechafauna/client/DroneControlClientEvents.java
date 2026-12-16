@@ -30,7 +30,7 @@ public final class DroneControlClientEvents {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player != null && player.getVehicle() instanceof MechanicalDrone drone && drone.isOwnedBy(player)) {
-            boolean hasFocus = minecraft.screen == null;
+            boolean hasFocus = minecraft.gui.screen() == null;
             boolean ascend = hasFocus && minecraft.options.keyJump.isDown();
             boolean descend = hasFocus && GLFW.glfwGetKey(minecraft.getWindow().handle(), GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS;
             boolean firing = hasFocus && (mouseFiring || minecraft.options.keyAttack.isDown());
@@ -66,7 +66,7 @@ public final class DroneControlClientEvents {
         }
         boolean ridingOwnedDrone = minecraft.player != null && minecraft.player.getVehicle() instanceof MechanicalDrone drone && drone.isOwnedBy(minecraft.player);
         if (event.getAction() == GLFW.GLFW_PRESS) {
-            if (!ridingOwnedDrone || minecraft.screen != null) {
+            if (!ridingOwnedDrone || minecraft.gui.screen() != null) {
                 return;
             }
             mouseFiring = true;
@@ -76,7 +76,7 @@ public final class DroneControlClientEvents {
             event.setCanceled(true);
         } else if (event.getAction() == GLFW.GLFW_RELEASE) {
             mouseFiring = false;
-            if (ridingOwnedDrone && minecraft.screen == null) {
+            if (ridingOwnedDrone && minecraft.gui.screen() == null) {
                 KeyMapping.set(InputConstants.Type.MOUSE.getOrCreate(event.getButton()), false);
                 while (minecraft.options.keyAttack.consumeClick()) {
                 }

@@ -16,7 +16,7 @@ public final class FireSupportClientEvents {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.screen != null || minecraft.getConnection() == null) {
+        if (minecraft.player == null || minecraft.gui.screen() != null || minecraft.getConnection() == null) {
             return;
         }
         while (ModKeyMappings.FIRE_SUPPORT.consumeClick()) {

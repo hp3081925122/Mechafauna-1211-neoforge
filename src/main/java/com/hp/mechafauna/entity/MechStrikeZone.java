@@ -134,8 +134,9 @@ public final class MechStrikeZone extends Entity {
             if (owner instanceof FlyingSaucerBoss saucer) {
                 dealt = saucer.withPercentDamage(victim, dealt);
             }
-            if (victim.hurtOrSimulate(this.damageSources().explosion(this, owner), dealt)) {
-                victim.knockback(this.knockback, -dx, -dz);
+            net.minecraft.world.damagesource.DamageSource source = this.damageSources().explosion(this, owner);
+            if (victim.hurtOrSimulate(source, dealt)) {
+                victim.knockback(this.knockback, -dx, -dz, source, dealt);
                 hits++;
             }
         }

@@ -32,7 +32,7 @@ public final class MechanicalWolfSummonItem extends Item {
         if (player == null) {
             return InteractionResult.PASS;
         }
-        Vec3 point = context.getClickedPos().relative(context.getClickedFace()).getCenter();
+        Vec3 point = Vec3.atCenterOf(context.getClickedPos().relative(context.getClickedFace()));
         return this.spawn(serverLevel, player, context.getItemInHand(), point.x, context.getClickedPos().relative(context.getClickedFace()).getY(), point.z)
             ? InteractionResult.CONSUME : InteractionResult.FAIL;
     }

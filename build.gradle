@@ -2,12 +2,12 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.140'
+    id 'net.neoforged.moddev' version '2.0.148'
 }
 
 version = project.mod_version
 group = project.mod_group_id
-def mixinRefmapDir = file("${project.buildDir}/generated/mixin")
+def mixinRefmapDir = layout.buildDirectory.dir('generated/mixin').get().asFile
 
 base {
     archivesName = project.mod_id
@@ -66,14 +66,17 @@ sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
 sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
 
 dependencies {
+    implementation "org.hp.hpslib:hpslib:${project.hpslib_version}"
     implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation 'maven.modrinth:8BmcQJ2H:xfVfPcoC'
+    implementation 'maven.modrinth:8BmcQJ2H:bJFLNISP'
     compileOnly 'org.spongepowered:mixin:0.8.5'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 tasks.withType(ProcessResources).configureEach {
+    filteringCharset = 'UTF-8'
     def replaceProperties = [
+            hpslib_version_range: project.hpslib_version_range,
             minecraft_version: project.minecraft_version,
             minecraft_version_range: project.minecraft_version_range,
             neo_version: project.neo_version,

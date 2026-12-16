@@ -187,12 +187,13 @@ public final class MechanicalTank extends MechanicalMob {
         this.entityData.set(DATA_SHIELD_BURST_TICK, this.tickCount);
         float damage = this.skillDamage(MechafaunaConfig.MECHANICAL_TANK_SHIELD_BURST_MULTIPLIER);
         int hits = 0;
+        DamageSource source = this.damageSources().mobAttack(this);
         for (LivingEntity victim : this.level().getEntitiesOfClass(LivingEntity.class,
             this.getBoundingBox().inflate(SHIELD_BURST_RADIUS, 1.5, SHIELD_BURST_RADIUS), this::canSkillHit)) {
             double dx = victim.getX() - this.getX();
             double dz = victim.getZ() - this.getZ();
-            if (dx * dx + dz * dz <= SHIELD_BURST_RADIUS * SHIELD_BURST_RADIUS && victim.hurtOrSimulate(this.damageSources().mobAttack(this), damage)) {
-                victim.knockback(1.0, -dx, -dz);
+            if (dx * dx + dz * dz <= SHIELD_BURST_RADIUS * SHIELD_BURST_RADIUS && victim.hurtOrSimulate(source, damage)) {
+                victim.knockback(1.0, -dx, -dz, source, damage);
                 hits++;
             }
         }
@@ -544,12 +545,13 @@ public final class MechanicalTank extends MechanicalMob {
         this.entityData.set(DATA_RAIL_END, end.toVector3f());
         float damage = this.skillDamage(MechafaunaConfig.MECHANICAL_TANK_RAILGUN_MULTIPLIER);
         int hits = 0;
+        DamageSource source = this.damageSources().mobAttack(this);
         for (LivingEntity victim : this.level().getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(RAIL_HIT_RADIUS + 1.0), this::canSkillHit)) {
             if (victim.getBoundingBox().inflate(RAIL_HIT_RADIUS).clip(start, end).isEmpty()) {
                 continue;
             }
-            if (victim.hurtOrSimulate(this.damageSources().mobAttack(this), damage)) {
-                victim.knockback(0.7, -direction.x, -direction.z);
+            if (victim.hurtOrSimulate(source, damage)) {
+                victim.knockback(0.7, -direction.x, -direction.z, source, damage);
                 hits++;
             }
         }
