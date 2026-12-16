@@ -12,7 +12,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.lwjgl.glfw.GLFW;
 
 @net.neoforged.fml.common.EventBusSubscriber(modid = Mechafauna.MOD_ID, value = Dist.CLIENT)
 public final class DroneControlClientEvents {
@@ -32,7 +31,7 @@ public final class DroneControlClientEvents {
         if (player != null && player.getVehicle() instanceof MechanicalDrone drone && drone.isOwnedBy(player)) {
             boolean hasFocus = minecraft.gui.screen() == null;
             boolean ascend = hasFocus && minecraft.options.keyJump.isDown();
-            boolean descend = hasFocus && GLFW.glfwGetKey(minecraft.getWindow().handle(), GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS;
+            boolean descend = hasFocus && InputConstants.isKeyDown(InputConstants.KEY_LCONTROL);
             boolean firing = hasFocus && (mouseFiring || minecraft.options.keyAttack.isDown());
             drone.setManualControls(ascend, descend, firing);
             if (lastDroneId != drone.getId() || ascend != lastAscend || descend != lastDescend || firing != lastFiring) {
@@ -61,11 +60,11 @@ public final class DroneControlClientEvents {
     @SubscribeEvent
     public static void onMouseButton(InputEvent.MouseButton.Pre event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (event.getButton() != InputConstants.MOUSE_BUTTON_LEFT) {
             return;
         }
         boolean ridingOwnedDrone = minecraft.player != null && minecraft.player.getVehicle() instanceof MechanicalDrone drone && drone.isOwnedBy(minecraft.player);
-        if (event.getAction() == GLFW.GLFW_PRESS) {
+        if (event.getAction() == InputConstants.PRESS) {
             if (!ridingOwnedDrone || minecraft.gui.screen() != null) {
                 return;
             }
@@ -74,7 +73,7 @@ public final class DroneControlClientEvents {
             while (minecraft.options.keyAttack.consumeClick()) {
             }
             event.setCanceled(true);
-        } else if (event.getAction() == GLFW.GLFW_RELEASE) {
+        } else if (event.getAction() == InputConstants.RELEASE) {
             mouseFiring = false;
             if (ridingOwnedDrone && minecraft.gui.screen() == null) {
                 KeyMapping.set(InputConstants.Type.MOUSE.getOrCreate(event.getButton()), false);

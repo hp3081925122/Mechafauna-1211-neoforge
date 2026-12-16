@@ -53,12 +53,12 @@ public final class PrismSentinelRenderer extends GeoEntityRenderer<PrismSentinel
     }
 
     @Override
-    public boolean shouldRender(PrismSentinel entity, Frustum frustum, double cameraX, double cameraY, double cameraZ) {
-        if (super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ)) {
+    public boolean shouldRender(PrismSentinel entity, Frustum frustum, double cameraX, double cameraY, double cameraZ, float partialTick) {
+        if (super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ, partialTick)) {
             return true;
         }
         if (entity.isLaserFiring() && entity.shouldRender(cameraX, cameraY, cameraZ)) {
-            PrismSentinel.LaserRay ray = entity.getLaserRay(1.0F);
+            PrismSentinel.LaserRay ray = entity.getLaserRay(partialTick);
             return frustum.isVisible(new AABB(ray.origin(), ray.end()).inflate(0.5));
         }
         return false;

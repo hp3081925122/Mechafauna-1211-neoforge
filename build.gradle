@@ -68,7 +68,7 @@ sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
 dependencies {
     implementation "org.hp.hpslib:hpslib:${project.hpslib_version}"
     implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation 'maven.modrinth:8BmcQJ2H:bJFLNISP'
+    implementation 'maven.modrinth:8BmcQJ2H:2s1O42FX'
     compileOnly 'org.spongepowered:mixin:0.8.5'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }

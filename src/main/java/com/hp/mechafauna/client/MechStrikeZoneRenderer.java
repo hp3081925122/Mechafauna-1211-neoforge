@@ -35,7 +35,7 @@ public final class MechStrikeZoneRenderer extends EntityRenderer<MechStrikeZone,
     }
 
     @Override
-    protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(MechStrikeZone entity) {
+    protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(MechStrikeZone entity, float partialTick) {
         return entity.getBoundingBoxForCulling();
     }
 

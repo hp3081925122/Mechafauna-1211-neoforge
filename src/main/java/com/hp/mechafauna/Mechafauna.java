@@ -33,6 +33,6 @@ public final class Mechafauna {
             modEventBus.addListener(com.hp.mechafauna.client.ModKeyMappings::register);
             modEventBus.addListener(com.hp.mechafauna.client.HeavyMechMachineGunClientExtensions::registerClientExtensions);
         }
-        modContainer.registerConfig(ModConfig.Type.SERVER, MechafaunaConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, MechafaunaConfig.SPEC);
     }
 }

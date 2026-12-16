@@ -147,7 +147,7 @@ public final class SaucerLaserStrike extends Entity {
                 net.minecraft.world.damagesource.DamageSource source = this.damageSource();
                 if (victim.hurtOrSimulate(source, FlyingSaucerBoss.WAVE_DAMAGE)) {
                     victim.knockback(1.1, -dx, -dz, source, FlyingSaucerBoss.WAVE_DAMAGE);
-                    victim.hurtMarked = true;
+                    victim.needsSync = true;
                 }
             }
         }

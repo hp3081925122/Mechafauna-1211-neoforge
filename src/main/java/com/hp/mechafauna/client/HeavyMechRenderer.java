@@ -23,12 +23,12 @@ public final class HeavyMechRenderer extends GeoEntityRenderer<HeavyMech, HeavyM
     }
 
     @Override
-    public boolean shouldRender(HeavyMech entity, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+    public boolean shouldRender(HeavyMech entity, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z, float partialTick) {
         if (HeavyMech.ROCKET_CHARGE.equals(entity.getActiveAction()) || HeavyMech.OVERLOAD.equals(entity.getActiveAction())) {
             AABB bounds = entity.getBoundingBox().inflate(HeavyMech.OVERLOAD_WAVE_RADIUS + 2.0, 3.0, HeavyMech.OVERLOAD_WAVE_RADIUS + 2.0);
             return frustum.isVisible(bounds);
         }
-        return super.shouldRender(entity, frustum, x, y, z);
+        return super.shouldRender(entity, frustum, x, y, z, partialTick);
     }
 
     @Override

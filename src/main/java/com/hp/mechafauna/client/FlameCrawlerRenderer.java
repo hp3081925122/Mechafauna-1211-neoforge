@@ -11,8 +11,8 @@ public final class FlameCrawlerRenderer extends MechRenderer<FlameCrawler> {
     }
 
     @Override
-    public boolean shouldRender(FlameCrawler entity, Frustum frustum, double cameraX, double cameraY, double cameraZ) {
-        return super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ)
+    public boolean shouldRender(FlameCrawler entity, Frustum frustum, double cameraX, double cameraY, double cameraZ, float partialTick) {
+        return super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ, partialTick)
             || (entity.isFlameWindow() && entity.shouldRender(cameraX, cameraY, cameraZ)
                 && frustum.isVisible(entity.getBoundingBox().inflate(9.0)));
     }

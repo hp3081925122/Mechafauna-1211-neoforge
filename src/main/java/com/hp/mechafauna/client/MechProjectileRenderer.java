@@ -36,7 +36,7 @@ public final class MechProjectileRenderer extends GeoEntityRenderer<MechProjecti
 
     @Override
     protected void applyRotations(RenderPassInfo<MechEntityRenderState> pass, PoseStack pose, float nativeScale) {
-        pose.mulPose(WeaponMount.projectileRotation(pass.renderState().yaw, pass.renderState().pitch));
+        pose.rotate(WeaponMount.projectileRotation(pass.renderState().yaw, pass.renderState().pitch));
     }
 
     @Override
@@ -47,7 +47,7 @@ public final class MechProjectileRenderer extends GeoEntityRenderer<MechProjecti
         }
         pose.pushPose();
         try {
-            pose.mulPose(WeaponMount.projectileRotation(state.yaw, state.pitch));
+            pose.rotate(WeaponMount.projectileRotation(state.yaw, state.pitch));
             collector.submitCustomGeometry(pose, RenderTypes.debugQuads(), (entry, vertices) -> {
                 Matrix4f matrix = entry.pose();
                 if (state.cyanLaser || state.prismLaser) {

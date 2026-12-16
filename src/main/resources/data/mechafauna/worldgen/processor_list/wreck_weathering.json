@@ -12,9 +12,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:oxidized_cut_copper"
-          }
+          "output_state": "minecraft:oxidized_cut_copper"
         },
         {
           "input_predicate": {
@@ -25,9 +23,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:weathered_cut_copper"
-          }
+          "output_state": "minecraft:weathered_cut_copper"
         },
         {
           "input_predicate": {
@@ -38,9 +34,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:exposed_cut_copper"
-          }
+          "output_state": "minecraft:exposed_cut_copper"
         },
         {
           "input_predicate": {
@@ -51,9 +45,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:oxidized_copper"
-          }
+          "output_state": "minecraft:oxidized_copper"
         },
         {
           "input_predicate": {
@@ -64,9 +56,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:weathered_copper"
-          }
+          "output_state": "minecraft:weathered_copper"
         },
         {
           "input_predicate": {
@@ -77,9 +67,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:weathered_copper_grate"
-          }
+          "output_state": "minecraft:weathered_copper_grate"
         },
         {
           "input_predicate": {
@@ -90,9 +78,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:andesite"
-          }
+          "output_state": "minecraft:andesite"
         },
         {
           "input_predicate": {
@@ -103,9 +89,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:cracked_polished_blackstone_bricks"
-          }
+          "output_state": "minecraft:cracked_polished_blackstone_bricks"
         },
         {
           "input_predicate": {
@@ -116,9 +100,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:chiseled_tuff_bricks"
-          }
+          "output_state": "minecraft:chiseled_tuff_bricks"
         },
         {
           "input_predicate": {
@@ -129,9 +111,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:gravel"
-          }
+          "output_state": "minecraft:gravel"
         }
       ]
     },

@@ -684,7 +684,7 @@ public final class FlyingSaucerBoss extends AnimatedHostileMob {
                 float waveDamage = this.withPercentDamage(victim, WAVE_DAMAGE);
                 if (victim.hurtOrSimulate(source, waveDamage)) {
                     victim.knockback(1.1, -dx, -dz, source, waveDamage);
-                    victim.hurtMarked = true;
+                    victim.needsSync = true;
                 }
             }
         }
@@ -1116,7 +1116,7 @@ public final class FlyingSaucerBoss extends AnimatedHostileMob {
                 double strength = (0.045 + 0.09 * (1.0 - distance / GRAVITY_PULL_RADIUS)) * (0.6 + 0.4 * charge) * resistance;
                 Vec3 pull = offset.normalize().scale(strength);
                 victim.setDeltaMovement(victim.getDeltaMovement().add(pull.x, pull.y * 0.6, pull.z));
-                victim.hurtMarked = true;
+                victim.needsSync = true;
                 victim.fallDistance = 0.0F;
                 pulled++;
                 if (distance <= GRAVITY_CORE_RADIUS && tick % 10 == 0) {
@@ -1142,7 +1142,7 @@ public final class FlyingSaucerBoss extends AnimatedHostileMob {
                 float collapseDamage = this.withPercentDamage(victim, damage * (float)(1.0 - 0.4 * distance / GRAVITY_COLLAPSE_RADIUS));
                 if (victim.hurtOrSimulate(source, collapseDamage)) {
                     victim.knockback(1.5, -dx, -dz, source, collapseDamage);
-                    victim.hurtMarked = true;
+                    victim.needsSync = true;
                     hits++;
                 }
             }

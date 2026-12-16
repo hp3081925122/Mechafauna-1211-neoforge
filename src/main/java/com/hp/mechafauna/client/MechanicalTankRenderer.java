@@ -24,11 +24,11 @@ public final class MechanicalTankRenderer extends GeoEntityRenderer<MechanicalTa
     }
 
     @Override
-    public boolean shouldRender(MechanicalTank entity, Frustum frustum, double x, double y, double z) {
+    public boolean shouldRender(MechanicalTank entity, Frustum frustum, double x, double y, double z, float partialTick) {
         if (MechanicalTank.RAILGUN.equals(entity.getActiveAction())) {
-            return frustum.isVisible(new AABB(entity.getRailEnd(), entity.position()).inflate(3.0)) || super.shouldRender(entity, frustum, x, y, z);
+            return frustum.isVisible(new AABB(entity.getRailEnd(), entity.position()).inflate(3.0)) || super.shouldRender(entity, frustum, x, y, z, partialTick);
         }
-        return super.shouldRender(entity, frustum, x, y, z);
+        return super.shouldRender(entity, frustum, x, y, z, partialTick);
     }
 
     @Override
