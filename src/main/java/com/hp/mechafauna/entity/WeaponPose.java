@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -12,13 +13,17 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4d;
+import org.slf4j.Logger;
 
 public final class WeaponPose {
-    private static final Map<String, WeaponPose> MODELS = new HashMap<>();
+    private static final Logger LOGGER = LogUtils.getLogger();
+    // 渲染线程和内置服务端共用模型，逐层保护延迟加载的缓存。
+    private static final Map<String, WeaponPose> MODELS = new ConcurrentHashMap<>();
     private final Map<String, Bone> bones = new HashMap<>();
-    private final Map<String, Map<String, Track>> animations = new HashMap<>();
+    private final Map<String, Map<String, Track>> animations = new ConcurrentHashMap<>();
     private final JsonObject animationData;
 
     private WeaponPose(String modelName) {
@@ -32,6 +37,7 @@ public final class WeaponPose {
                 vector(bone.get("rotation"), Vec3.ZERO)));
         }
         this.animationData = read("animations/" + modelName + ".animation.json").getAsJsonObject("animations");
+        LOGGER.debug("Loaded weapon pose model={} bones={} thread={}", modelName, this.bones.size(), Thread.currentThread().getName());
     }
 
     public static WeaponPose forModel(String modelName) {
@@ -102,7 +108,7 @@ public final class WeaponPose {
         if (animation == null) {
             return fallback;
         }
-        Map<String, Track> tracks = this.animations.computeIfAbsent(animation, key -> new HashMap<>());
+        Map<String, Track> tracks = this.animations.computeIfAbsent(animation, key -> new ConcurrentHashMap<>());
         Track track = tracks.computeIfAbsent(bone + "/" + channel, key -> {
             JsonObject source = this.animationData.getAsJsonObject(animation).getAsJsonObject("bones");
             JsonElement values = source.has(bone) ? source.getAsJsonObject(bone).get(channel) : null;

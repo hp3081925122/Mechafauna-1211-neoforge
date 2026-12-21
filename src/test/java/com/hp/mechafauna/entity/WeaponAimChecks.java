@@ -1,5 +1,8 @@
 package com.hp.mechafauna.entity;
 
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4d;
 import org.joml.Vector3d;
@@ -8,7 +11,8 @@ import org.joml.Vector3f;
 public final class WeaponAimChecks {
     private static int checks;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        verifyConcurrentWeaponPoses();
         Vec3 origin = new Vec3(120, 64, -83);
         for (float bodyYaw : new float[]{0, 90, -90, 180, 179, -179, 370}) {
             for (WeaponMount mount : new WeaponMount[]{WeaponMount.DRONE_GUN, WeaponMount.TANK_CANNON, WeaponMount.MECH_GUN, WeaponMount.MECH_MISSILES, WeaponMount.FLAME_CRAWLER}) {
@@ -33,6 +37,7 @@ public final class WeaponAimChecks {
         verifyAnimation(WeaponMount.DRONE_GUN, "animation.mechanical_drone.fire", 33);
         verifyAnimation(WeaponMount.TANK_CANNON, "animation.mechanical_tank.fire", 20);
         verifyAnimation(WeaponMount.MECH_GUN, "animation.heavy_mech.machine_gun_fire", 32);
+        verifyAnimation(WeaponMount.MECH_GUN, "animation.heavy_mech.backstep", 28);
         verifyAnimation(WeaponMount.MECH_MISSILES, "animation.heavy_mech.missile_fire", 54);
         verifyAnimation(WeaponMount.FLAME_CRAWLER, "animation.flame_crawler.flamethrower", 48);
         for (Vec3 velocity : new Vec3[]{new Vec3(1, 0, 0), new Vec3(-1, 0, 0), new Vec3(0, 0, 1),
@@ -45,6 +50,32 @@ public final class WeaponAimChecks {
                 "Projectile nose does not match velocity: " + velocity);
         }
         System.out.println("Weapon aim validation passed: " + checks + " checks");
+    }
+
+    private static void verifyConcurrentWeaponPoses() throws Exception {
+        // 在缓存为空时并发加载不同模型，再同时采样机甲后撤的首个开火帧。
+        CyclicBarrier barrier = new CyclicBarrier(2);
+        FutureTask<Vec3> render = new FutureTask<>(() -> {
+            barrier.await(10, TimeUnit.SECONDS);
+            WeaponPose.forModel(WeaponMount.PRISM_LENS.modelName());
+            barrier.await(10, TimeUnit.SECONDS);
+            return backstepMuzzle();
+        });
+        new Thread(render, "WeaponPose-render-test").start();
+        barrier.await(10, TimeUnit.SECONDS);
+        WeaponPose.forModel(WeaponMount.MECH_GUN.modelName());
+        barrier.await(10, TimeUnit.SECONDS);
+        Vec3 muzzle = backstepMuzzle();
+        require(muzzle.equals(render.get(10, TimeUnit.SECONDS)), "Concurrent backstep muzzle positions differ");
+    }
+
+    private static Vec3 backstepMuzzle() {
+        WeaponMount mount = WeaponMount.MECH_GUN;
+        WeaponPose pose = WeaponPose.forModel(mount.modelName());
+        String animation = "animation.heavy_mech.backstep";
+        double seconds = 4 / 20.0;
+        Matrix4d parent = pose.parentTransform(mount, WeaponMount.modelToWorld(Vec3.ZERO, 35, 1), animation, seconds);
+        return mount.aim(parent, new Vec3(8, 1, 19)).muzzle(pose.muzzle(mount, mount.muzzle(), animation, seconds));
     }
 
     private static void verifyAim(WeaponMount mount, Matrix4d parent, Vec3 target) {
