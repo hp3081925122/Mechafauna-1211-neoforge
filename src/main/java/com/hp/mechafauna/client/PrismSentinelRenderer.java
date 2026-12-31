@@ -194,6 +194,9 @@ public final class PrismSentinelRenderer extends GeoEntityRenderer<PrismSentinel
 
     static void vertex(VertexConsumer vertices, Matrix4f matrix, Vec3 point,
                                float red, float green, float blue, float alpha) {
-        vertices.addVertex(matrix, (float)point.x, (float)point.y, (float)point.z).setColor(red, green, blue, alpha);
+        vertices.addVertex(matrix, (float)point.x, (float)point.y, (float)point.z)
+            .setUv(0.0F, 0.0F)
+            .setColor(red, green, blue, alpha)
+            .setLight(0xF000F0);
     }
 }

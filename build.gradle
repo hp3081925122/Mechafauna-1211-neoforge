@@ -66,6 +66,7 @@ sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
 sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
 
 dependencies {
+    implementation "org.hp.hpslib:hpslib:${project.hpslib_version}"
     implementation "net.neoforged:neoforge:${project.neo_version}"
     implementation 'maven.modrinth:8BmcQJ2H:xfVfPcoC'
     compileOnly 'org.spongepowered:mixin:0.8.5'
@@ -74,6 +75,7 @@ dependencies {
 
 tasks.withType(ProcessResources).configureEach {
     def replaceProperties = [
+            hpslib_version_range: project.hpslib_version_range,
             minecraft_version: project.minecraft_version,
             minecraft_version_range: project.minecraft_version_range,
             neo_version: project.neo_version,
